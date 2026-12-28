@@ -1,0 +1,8 @@
+
+name = "impulsoai"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
