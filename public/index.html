@@ -1,1 +1,264 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101b">
+<meta name="description" content="ImpulsoAI convierte tus ideas en campañas para tu negocio.">
+<title>ImpulsoAI — Impulsa tus ideas</title>
+<style>
+:root {
+  --bg:#10101b;
+  --panel:#191927;
+  --line:#303044;
+  --text:#f7f7ff;
+  --muted:#a4a4b9;
+  --purple:#9174ff;
+  --pink:#d66bff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+}
+header {
+  height:72px;padding:0 6%;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:#10101bf2;
+  backdrop-filter:blur(14px);z-index:5;
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--purple)}
+select,input,textarea,button {font:inherit}
+select {
+  background:var(--panel);color:white;border:1px solid var(--line);
+  border-radius:10px;padding:10px;
+}
+main {max-width:1000px;margin:auto;padding:65px 20px}
+.hero{text-align:center;margin-bottom:42px}
+.tag {
+  display:inline-block;padding:8px 13px;border-radius:30px;
+  background:#9174ff20;color:#b6a5ff;font-size:13px;
+}
+h1 {font-size:clamp(36px,7vw,60px);line-height:1.08;
+letter-spacing:-2px;margin:20px 0}
+h1 span {
+  background:linear-gradient(90deg,#a18aff,#e18aff);
+  background-clip:text;color:transparent;
+}
+.hero p {color:var(--muted);font-size:17px;line-height:1.6}
+.layout {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;padding:25px;
+}
+h2 {font-size:20px;margin:0 0 22px}
+.field {margin-bottom:17px}
+label {display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+input,textarea {
+  width:100%;background:#10101b;border:1px solid var(--line);
+  border-radius:11px;padding:13px;color:white;outline:none;
+}
+input:focus,textarea:focus,select:focus {border-color:var(--purple)}
+textarea {min-height:85px;resize:vertical}
+button {
+  cursor:pointer;border:0;border-radius:11px;padding:13px 18px;
+  background:linear-gradient(100deg,#8065ed,#c16ce8);
+  color:white;font-weight:700;width:100%;
+}
+button:disabled {opacity:.5}
+.result {
+  min-height:260px;background:#10101b;border:1px solid var(--line);
+  border-radius:13px;padding:17px;white-space:pre-wrap;
+  line-height:1.7;color:#deddec;font-size:14px;
+}
+.secondary {
+  margin-top:12px;background:#29243c;border:1px solid var(--line);
+}
+footer {text-align:center;color:var(--muted);padding:35px;font-size:12px}
+.notice {color:#aaa3c4;font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:700px) {
+  main {padding-top:38px}
+  .layout {grid-template-columns:1fr}
+  header {padding:0 17px}
+  .card {padding:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Impulso<span>AI</span> ✦</div>
+  <select id="language" aria-label="Language">
+    <option value="es">Español</option>
+    <option value="en">English</option>
+    <option value="pt">Português</option>
+  </select>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag" id="tag">✦ Tu creatividad, impulsada por IA</span>
+    <h1 id="headline">Tus ideas merecen<br><span>llegar más lejos.</span></h1>
+    <p id="subtitle">Convierte lo que imaginas en contenido para hacer crecer tu negocio.</p>
+  </section>
+
+  <section class="layout">
+    <div class="card">
+      <h2 id="formTitle">✦ Crea tu campaña</h2>
+      <form id="campaignForm">
+        <div class="field">
+          <label id="businessLabel" for="business">Nombre de tu negocio</label>
+          <input id="business" required maxlength="80" placeholder="Ej. Mi tienda">
+        </div>
+        <div class="field">
+          <label id="productLabel" for="product">¿Qué vendes u ofreces?</label>
+          <input id="product" required maxlength="120" placeholder="Ej. Camisetas">
+        </div>
+        <div class="field">
+          <label id="audienceLabel" for="audience">¿A quién quieres llegar?</label>
+          <input id="audience" maxlength="100" placeholder="Ej. Jóvenes">
+        </div>
+        <div class="field">
+          <label id="toneLabel" for="tone">Estilo de comunicación</label>
+          <select id="tone" style="width:100%">
+            <option value="friendly">Cercano y amigable</option>
+            <option value="professional">Profesional</option>
+            <option value="creative">Creativo y divertido</option>
+          </select>
+        </div>
+        <button id="generate" type="submit">✦ Crear mi campaña</button>
+      </form>
+      <p class="notice" id="disclaimer">Prototipo inicial: los textos se generan mediante plantillas locales. La conexión con IA se incorporará en una siguiente fase.</p>
+    </div>
+
+    <div class="card">
+      <h2 id="resultTitle">Tu contenido aparecerá aquí</h2>
+      <div class="result" id="result" aria-live="polite">Completa los datos de tu negocio y crea tu primera campaña. ✨</div>
+      <button class="secondary" id="copy" type="button">Copiar contenido</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ImpulsoAI · Ideas que se convierten en oportunidades.</footer>
+
+<script>
+const translations = {
+es:{
+tag:"✦ Tu creatividad, impulsada por IA",
+headline:'Tus ideas merecen<br><span>llegar más lejos.</span>',
+subtitle:"Convierte lo que imaginas en contenido para hacer crecer tu negocio.",
+form:"✦ Crea tu campaña",business:"Nombre de tu negocio",
+product:"¿Qué vendes u ofreces?",audience:"¿A quién quieres llegar?",
+tone:"Estilo de comunicación",friendly:"Cercano y amigable",
+professional:"Profesional",creative:"Creativo y divertido",
+generate:"✦ Crear mi campaña",resultTitle:"Tu contenido aparecerá aquí",
+empty:"Completa los datos de tu negocio y crea tu primera campaña. ✨",
+disclaimer:"Prototipo inicial: los textos se generan mediante plantillas locales. La conexión con IA se incorporará en una siguiente fase.",
+copy:"Copiar contenido",copied:"¡Contenido copiado!",
+intro:"✨ CAMPAÑA PARA",offer:"Descubre",description:"Tenemos algo especial para ti.",
+call:"¡Contáctanos y descubre todo lo que tenemos para ofrecerte!",
+hashtags:"#Emprendimiento #Negocio #Novedades #CompraLocal",
+placeholderBusiness:"Ej. Mi tienda",placeholderProduct:"Ej. Camisetas",
+placeholderAudience:"Ej. Jóvenes"
+},
+en:{
+tag:"✦ Your creativity, powered by AI",
+headline:'Your ideas deserve<br><span>to go further.</span>',
+subtitle:"Turn your ideas into content that helps your business grow.",
+form:"✦ Create your campaign",business:"Business name",
+product:"What do you sell or offer?",audience:"Who do you want to reach?",
+tone:"Communication style",friendly:"Friendly",professional:"Professional",
+creative:"Creative and fun",generate:"✦ Create my campaign",
+resultTitle:"Your content will appear here",
+empty:"Complete your business details and create your first campaign. ✨",
+disclaimer:"Initial prototype: text is generated using local templates. AI integration will come in a later phase.",
+copy:"Copy content",copied:"Content copied!",
+intro:"✨ CAMPAIGN FOR",offer:"Discover",description:"We have something special for you.",
+call:"Contact us and discover everything we have to offer!",
+hashtags:"#SmallBusiness #Business #NewProducts #ShopLocal",
+placeholderBusiness:"E.g. My store",placeholderProduct:"E.g. T-shirts",
+placeholderAudience:"E.g. Young people"
+},
+pt:{
+tag:"✦ Sua criatividade, impulsionada por IA",
+headline:'Suas ideias merecem<br><span>ir mais longe.</span>',
+subtitle:"Transforme suas ideias em conteúdo para fazer seu negócio crescer.",
+form:"✦ Crie sua campanha",business:"Nome do negócio",
+product:"O que você vende ou oferece?",audience:"Quem você quer alcançar?",
+tone:"Estilo de comunicação",friendly:"Próximo e amigável",
+professional:"Profissional",creative:"Criativo e divertido",
+generate:"✦ Criar minha campanha",resultTitle:"Seu conteúdo aparecerá aqui",
+empty:"Preencha os dados do seu negócio e crie sua primeira campanha. ✨",
+disclaimer:"Protótipo inicial: os textos são gerados por modelos locais. A integração com IA será adicionada em uma próxima fase.",
+copy:"Copiar conteúdo",copied:"Conteúdo copiado!",
+intro:"✨ CAMPANHA PARA",offer:"Descubra",description:"Temos algo especial para você.",
+call:"Entre em contato e descubra tudo o que temos para oferecer!",
+hashtags:"#PequenosNegócios #Empreendedorismo #Novidades",
+placeholderBusiness:"Ex. Minha loja",placeholderProduct:"Ex. Camisetas",
+placeholderAudience:"Ex. Jovens"
+}
+};
+
+let currentLanguage = "es";
+let campaignText = "";
+
+function updateLanguage(lang) {
+  currentLanguage = lang;
+  const t = translations[lang];
+  const ids = {
+    tag:"tag",headline:"headline",subtitle:"subtitle",
+    form:"formTitle",business:"businessLabel",product:"productLabel",
+    audience:"audienceLabel",tone:"toneLabel",generate:"generate",
+    resultTitle:"resultTitle",empty:"result",disclaimer:"disclaimer",
+    copy:"copy"
+  };
+  Object.entries(ids).forEach(([key,id])=>{
+    document.getElementById(id).innerHTML=t[key];
+  });
+  document.querySelector("#business").placeholder=t.placeholderBusiness;
+  document.querySelector("#product").placeholder=t.placeholderProduct;
+  document.querySelector("#audience").placeholder=t.placeholderAudience;
+  const tone = document.getElementById("tone");
+  [...tone.options].forEach(o=>o.textContent=t[o.value]);
+  document.documentElement.lang=lang;
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+  updateLanguage(e.target.value);
+});
+
+document.getElementById("campaignForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=translations[currentLanguage];
+  const business=document.getElementById("business").value.trim();
+  const product=document.getElementById("product").value.trim();
+  const audience=document.getElementById("audience").value.trim();
+  const tone=document.getElementById("tone").value;
+  const audienceText=audience || (currentLanguage==="es"?"todos":currentLanguage==="en"?"everyone":"todos");
+  const opening=tone==="creative"
+    ? (currentLanguage==="es"?"¡Tenemos algo increíble!":currentLanguage==="en"?"Something exciting is here!":"Temos algo incrível!")
+    : tone==="professional"
+    ? (currentLanguage==="es"?"Presentamos nuestra propuesta:":currentLanguage==="en"?"Introducing our offer:":"Apresentamos nossa proposta:")
+    : t.description;
+  campaignText=`${t.intro} ${business.toUpperCase()}\n\n${opening}\n\n${t.offer} ${product}, pensado especialmente para ${audienceText}.\n\n${t.call}\n\n${t.hashtags}\n\n— ${business}`;
+  document.getElementById("result").textContent=campaignText;
+  document.getElementById("resultTitle").textContent=t.resultTitle;
+});
+
+document.getElementById("copy").addEventListener("click",async()=>{
+  if(!campaignText) return;
+  try {
+    await navigator.clipboard.writeText(campaignText);
+    document.getElementById("copy").textContent=translations[currentLanguage].copied;
+  } catch {
+    document.getElementById("result").focus();
+  }
+});
+
+updateLanguage("es");
+</script>
+</body>
+</html>
+
